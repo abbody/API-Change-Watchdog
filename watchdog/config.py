@@ -62,7 +62,7 @@ class _Loader(yaml.SafeLoader):
 
 def parse_path(path: str) -> tuple[str | None, ...]:
     bad = ConfigError(f"invalid path {path!r}")
-    if not path or path == "_endpoint" or "-->" in path or not path.isprintable():
+    if not path or path == "_endpoint" or "-->" in path or "${" in path or not path.isprintable():
         raise bad
     segments: list[str | None] = []
     for index, part in enumerate(path.split(".")):
@@ -98,6 +98,9 @@ def _number(data, key, where, low, high, default, kinds=(int,)):
 
 
 def _expand(value: str, env: Mapping[str, str], where: str) -> str:
+    if "${" in _VAR.sub("", value):
+        raise ConfigError(f"{where}: unclosed ${{...}}")
+
     def replace(match):
         name = match.group(1)
         if not env.get(name):
@@ -145,7 +148,8 @@ def _params(data, env, where) -> tuple[dict, dict]:
         raise ConfigError(f"{where}: params must be a mapping")
     expanded = {}
     for name, value in data.items():
-        if not isinstance(name, str) or isinstance(value, bool) or not isinstance(value, str | int | float):
+        kind_ok = isinstance(value, str | int | float) and not isinstance(value, bool)
+        if not isinstance(name, str) or "${" in name or not kind_ok:
             raise ConfigError(f"{where}: params must map names to strings or numbers")
         label = f"{where}: param {name!r}"
         expanded[name] = _expand(value, env, label) if isinstance(value, str) else value

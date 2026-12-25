@@ -157,3 +157,18 @@ def test_network_error_is_cleaned():
     gh = GitHub("o/r", "tok-secret", "api-watchdog", httpx.Client(transport=httpx.MockTransport(boom)))
     errors = execute(state, gh)
     assert len(errors) == 1 and "secret" not in errors[0] and state["pending"]
+
+
+def test_transferred_issue_does_not_block():
+    fake, gh, state = setup(action("close", issue=1, reason="recovered"))
+    fake.add(body_for())
+    fake.fail = {"comment": 301}
+    assert execute(state, gh) == []
+    assert state["pending"] == []
+
+
+def test_path_cannot_mention_anyone():
+    fake, gh, state = setup(action("create", "@type"), paths=("@type",))
+    execute(state, gh)
+    body = fake.issues[0]["body"]
+    assert "| Field | `@type` |" in body

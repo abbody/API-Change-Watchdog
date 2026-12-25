@@ -132,11 +132,9 @@ def _fetch_result(state, endpoint_id, endpoint, spec, fetched, config, now, run_
     alert = endpoint["alert"]
     if fetched.ok:
         endpoint["fails"] = 0
-        if alert:
-            endpoint["successes"] += 1
-            if endpoint["successes"] >= config.confirm_after:
-                _close(state, endpoint_id, ENDPOINT, endpoint, "recovered")
-                endpoint["successes"] = 0
+        endpoint["successes"] += 1  # counted without an alert too: see github.close_orphans
+        if alert and endpoint["successes"] >= config.confirm_after:
+            _close(state, endpoint_id, ENDPOINT, endpoint, "recovered")
         return
     endpoint["fails"] += 1
     endpoint["successes"] = 0
@@ -161,11 +159,9 @@ def _field_result(state, endpoint_id, spec, field, result, config, now, run_url)
     alert = field["alert"]
     if result.result == "OK":
         field.update(kind=None, count=0)
-        if alert:
-            field["ok"] += 1
-            if field["ok"] >= config.confirm_after:
-                _close(state, endpoint_id, spec.path, field, "recovered")
-                field["ok"] = 0
+        field["ok"] += 1
+        if alert and field["ok"] >= config.confirm_after:
+            _close(state, endpoint_id, spec.path, field, "recovered")
         return
     field["ok"] = 0
     if result.result == field["kind"]:

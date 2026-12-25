@@ -143,3 +143,18 @@ def test_hash_tracks_templates_not_secrets(tmp_path):
     for old, new in [("/users", "/u2"), ("page: 1", "page: 2"),
                      ("    url:", "    expected_status: 201\n    url:")]:
         assert load(tmp_path, swap(old, new)).endpoints[0].hash != base
+
+
+@pytest.mark.parametrize("text", [
+    swap('"data[].email"', '"data[].${TOKEN}"'),
+    swap("page: 1", '"${TOKEN}": 1'),
+    swap('"Bearer ${TOKEN}"', '"Bearer ${TOKEN"'),
+    swap('q: "${Q}"', 'q: "${Q"'),
+])
+def test_placeholder_outside_values_or_unclosed(tmp_path, text):
+    with pytest.raises(ConfigError):
+        load(tmp_path, text)
+
+
+def test_secret_containing_dollar_brace_is_fine(tmp_path):
+    assert load(tmp_path, GOOD, {"TOKEN": "a${b", "Q": "q"}).endpoints[0].headers

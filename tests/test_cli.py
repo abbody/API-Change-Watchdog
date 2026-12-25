@@ -1,3 +1,4 @@
+import io
 import json
 import logging
 
@@ -181,3 +182,64 @@ def test_logging_of_urls_is_silenced(tmp_path, caplog):
     caplog.set_level(logging.DEBUG)
     World(tmp_path).check()
     assert "api.example.test" not in caplog.text
+
+
+# --- final review fixes ---
+
+
+@pytest.mark.parametrize("confirm", [1, 2])
+def test_orphaned_issue_closes_when_state_was_not_saved(tmp_path, confirm):
+    w = World(tmp_path, CONFIG + f"confirm_after: {confirm}\n")
+    w.check(GOOD)
+    w.check(GOOD)
+    for _ in range(confirm - 1):
+        w.check(NO_EMAIL)
+    before = w.state.read_text()
+    w.check(NO_EMAIL)  # creates the issue...
+    w.state.write_text(before)  # ...and the state push fails
+    for _ in range(confirm):
+        assert w.check(GOOD) == 0
+    assert [i["state"] for i in w.github.issues] == ["closed"]
+    assert w.github.issues[0]["comments"] == ["recovered"]
+
+
+def test_orphaned_endpoint_issue_closes_after_state_loss(tmp_path):
+    w = World(tmp_path)
+    for _ in range(3):
+        w.check(500)
+    w.state.unlink()
+    assert w.check(GOOD) == 0
+    assert w.github.issues[0]["state"] == "open"  # one success is not yet a recovery
+    w.check(GOOD)
+    assert w.github.issues[0]["state"] == "closed"
+
+
+def test_orphan_sweep_leaves_other_issues_alone(tmp_path):
+    w = World(tmp_path)
+    w.github.add("<!-- watchdog:users:data[].email -->", author="someone")
+    w.github.add("<!-- watchdog:gone:a -->")
+    w.github.add("no marker")
+    for _ in range(3):
+        assert w.check(GOOD) == 0
+    assert len(w.github.open()) == 3
+
+
+def test_search_failure_on_a_healthy_run_is_exit_2(tmp_path):
+    w = World(tmp_path)
+    w.github.fail = {"list": 500}
+    assert w.check(GOOD) == 2
+
+
+def test_state_is_saved_even_if_printing_fails(tmp_path):
+    w = World(tmp_path)
+    w.env["GITHUB_STEP_SUMMARY"] = str(tmp_path / "no-such-folder" / "s.md")
+    w.check(NO_EMAIL)
+    assert w.state.exists()
+
+
+def test_console_that_cannot_encode_a_path(tmp_path, monkeypatch):
+    out = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+    monkeypatch.setattr("sys.stdout", out)
+    w = World(tmp_path, CONFIG.replace("data[].email", "data[].名"))
+    assert w.check(GOOD) == 0
+    assert w.state.exists()

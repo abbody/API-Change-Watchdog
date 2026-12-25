@@ -13,7 +13,7 @@ import httpx
 from watchdog.config import ConfigError, load_config
 from watchdog.evaluate import evaluate
 from watchdog.fetch import fetch
-from watchdog.github import GitHub, execute
+from watchdog.github import GitHub, close_orphans, execute
 from watchdog.report import planned, summary
 from watchdog.state import StateError, active_problems, load_state, save_state, update
 
@@ -47,7 +47,11 @@ def _check(args, config, env, transport, sleep, now) -> int:
         if token and repo and not args.dry_run:
             github = GitHub(repo, token, env.get("WATCHDOG_LABEL") or DEFAULT_LABEL, client,
                             env.get("GITHUB_API_URL") or "https://api.github.com")
-            errors = execute(state, github)
+            errors = close_orphans(state, github, config.confirm_after)
+            errors += execute(state, github)
+
+    if not args.dry_run:  # before any output: a failed print must not lose what was just sent
+        save_state(args.state, state)
 
     report = summary(state, errors)
     if args.dry_run or not (token and repo):
@@ -60,8 +64,6 @@ def _check(args, config, env, transport, sleep, now) -> int:
         with open(env["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
             handle.write(report)
 
-    if not args.dry_run:
-        save_state(args.state, state)
     if errors:
         return 2
     return 1 if active_problems(state) else 0
@@ -76,6 +78,8 @@ def main(argv=None, *, env=None, transport=None, sleep=time.sleep, now=None) -> 
     check.add_argument("--state", required=True)
     check.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):  # a redirected Windows console cannot encode every path
+        sys.stdout.reconfigure(errors="replace")
     env = os.environ if env is None else env
     for name in ("httpx", "httpcore"):  # their messages contain full URLs
         logging.getLogger(name).setLevel(logging.WARNING)

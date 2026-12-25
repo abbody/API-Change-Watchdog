@@ -23,6 +23,9 @@ network, so the acceptance tests map onto it directly.
    rejected state push is fetched and retried.
 4. **Latest detection (A7).** While a problem persists the issue *body* is updated.
    This adds no issue and no comment (A4) and does not reopen a closed issue (A6).
+5. **Orphaned issues (A5).** If the state is not saved after an issue is created,
+   nothing would remember it. Each real run lists the open issues and closes one
+   whose field has had `confirm_after` OK results but has no alert.
 
 ## Known limitations (go in the README)
 
