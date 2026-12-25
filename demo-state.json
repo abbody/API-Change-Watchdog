@@ -1,0 +1,77 @@
+{
+ "endpoints": {
+  "demo-users": {
+   "alert": null,
+   "checked_at": "2026-12-25T14:24:13Z",
+   "fails": 0,
+   "fields": {
+    "data[].email": {
+     "alert": {
+      "expected": "string",
+      "first_seen": "2026-12-25T14:24:13Z",
+      "issue": 1,
+      "json_type": null,
+      "kind": "MISSING",
+      "latest_seen": "2026-12-25T14:24:13Z",
+      "reason": null,
+      "run_url": "https://github.com/abbody/API-Change-Watchdog/actions/runs/51799161568",
+      "url": "https://github.com/abbody/API-Change-Watchdog/issues/1"
+     },
+     "checked_at": "2026-12-25T14:24:13Z",
+     "count": 1,
+     "first_seen": "2026-12-25T14:24:13Z",
+     "json_type": null,
+     "kind": "MISSING",
+     "ok": 0,
+     "result": "MISSING",
+     "rule": "string|False|True",
+     "unverified": 0
+    },
+    "data[].id": {
+     "alert": null,
+     "checked_at": "2026-12-25T14:24:13Z",
+     "count": 0,
+     "first_seen": null,
+     "json_type": "integer",
+     "kind": null,
+     "ok": 1,
+     "result": "OK",
+     "rule": "integer|False|False",
+     "unverified": 0
+    },
+    "data[].phone": {
+     "alert": null,
+     "checked_at": "2026-12-25T14:24:13Z",
+     "count": 0,
+     "first_seen": null,
+     "json_type": "string",
+     "kind": null,
+     "ok": 1,
+     "result": "OK",
+     "rule": "string|True|False",
+     "unverified": 0
+    }
+   },
+   "first_failure": null,
+   "hash": "6b60bf146b2dc6c3303501b50e1be127780d2ec33bafa173dbaa3be7428e3153",
+   "reason": null,
+   "status": "OK",
+   "successes": 1
+  }
+ },
+ "pending": [],
+ "runs": [
+  {
+   "at": "2026-12-25T14:24:13Z",
+   "results": {
+    "demo-users": {
+     "data[].email": "MISSING",
+     "data[].id": "OK",
+     "data[].phone": "OK"
+    }
+   },
+   "run_url": "https://github.com/abbody/API-Change-Watchdog/actions/runs/51799161568"
+  }
+ ],
+ "version": 1
+}
