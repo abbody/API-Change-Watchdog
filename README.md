@@ -20,7 +20,7 @@ Title: `[demo-users] data[].email: MISSING`
 The issue lists the endpoint id, field path, expected type, observed result and JSON type, first and
 latest detection (UTC) and a link to the run that created it.
 
-<!-- TODO before publishing: add a screenshot of a real alert (see docs/manual-checklist.md). -->
+![A GitHub issue opened by the demo workflow: data[].email is MISSING](docs/alert.jpg)
 
 ## Quick start (local demo, no GitHub account needed)
 
