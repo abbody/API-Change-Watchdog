@@ -172,6 +172,7 @@ and prints what it would alert on.
 - No POST/PUT/DELETE, GraphQL, XML, pagination or OAuth token refresh. Alerts are GitHub Issues only.
 - If you close an issue while the problem persists it stays closed. But if the state is then lost, a
   new issue can be created, because only open issues are searched.
+- Do not reopen a recovered alert issue by hand: a later run closes it again.
 - Issues created by a local run with a personal token are not authored by `github-actions[bot]`, so
   they are not recognised as existing alerts.
 - In a public repository, issues and the state branch show your endpoint ids and field paths.

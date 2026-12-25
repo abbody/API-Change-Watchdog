@@ -243,3 +243,10 @@ def test_console_that_cannot_encode_a_path(tmp_path, monkeypatch):
     w = World(tmp_path, CONFIG.replace("data[].email", "data[].名"))
     assert w.check(GOOD) == 0
     assert w.state.exists()
+
+
+def test_issue_with_no_user_does_not_stop_alerting(tmp_path):
+    w = World(tmp_path)
+    w.github.add("<!-- watchdog:users:data[].email -->")["user"] = None
+    assert w.check(GOOD) == 0
+    assert w.state.exists()

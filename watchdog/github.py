@@ -54,7 +54,7 @@ class GitHub:
             issues = self._call("search", "GET", params={
                 "state": "open", "labels": self._label, "per_page": 100, "page": page})
             for issue in issues:
-                if ("pull_request" not in issue and issue["user"]["login"] == BOT
+                if ("pull_request" not in issue and (issue["user"] or {}).get("login") == BOT
                         and any(label["name"] == self._label for label in issue["labels"])):
                     yield issue
             if len(issues) < 100:
