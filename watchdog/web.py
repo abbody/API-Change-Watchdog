@@ -27,7 +27,8 @@ def api_status():
 
 
 STYLE = """
-body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; color-scheme: light dark; }
+:root { color-scheme: light dark; background: Canvas; color: CanvasText; }
+body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; }
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; padding: .4rem .8rem; border-bottom: 1px solid #8884; }
 .bad { color: #c62828; font-weight: 600; } .good { color: #2e7d32; }
