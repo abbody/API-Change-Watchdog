@@ -9,7 +9,6 @@ These need a real GitHub repository, so no automated test covers them.
 - [ ] Run **demo** with `ok`: the issue gets a comment and closes.
 - [ ] Run **demo** with `error`: one "endpoint: CHECK_FAILED" issue; the workflow stays green.
 - [ ] Add a screenshot of a real alert to the README (save it as `docs/alert.png`).
-- [ ] Replace `<your-repository-url>` in the README quick start.
 - [ ] Add a test secret to `watch.yml` and confirm it never appears in the run log.
 - [ ] A pull request run of **ci** has no secrets.
 - [ ] Time the quick start on a clean machine: under 10 minutes.

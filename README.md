@@ -27,7 +27,7 @@ latest detection (UTC) and a link to the run that created it.
 You need Python 3.12 or newer and Git.
 
 ```bash
-git clone <your-repository-url> api-change-watchdog
+git clone https://github.com/abbody/API-Change-Watchdog.git api-change-watchdog
 cd api-change-watchdog
 python -m venv .venv
 source .venv/bin/activate      # Windows PowerShell: .venv\Scripts\Activate.ps1
