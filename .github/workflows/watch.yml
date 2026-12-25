@@ -1,0 +1,40 @@
+name: watch
+
+on:
+  schedule:
+    - cron: "17 1 * * *" # 09:17 in Malaysia
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # Secrets used by watchdog.yml go here, for example:
+    #   env:
+    #     MY_API_TOKEN: ${{ secrets.MY_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      - run: watchdog validate --config watchdog.yml
+      - run: bash .github/scripts/state.sh pull state.json
+      - id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          code=0
+          watchdog check --config watchdog.yml --state state.json || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - run: bash .github/scripts/state.sh push state.json
+      # Exit code 1 means a problem is open: the issue is the alert. Anything else is a failure.
+      - if: steps.check.outputs.code != '0' && steps.check.outputs.code != '1'
+        run: exit 1

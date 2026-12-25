@@ -1,0 +1,45 @@
+name: demo
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: How the demo API behaves
+        type: choice
+        default: ok
+        options: [ok, missing, type, "null", empty, error]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      WATCHDOG_LABEL: api-watchdog-demo
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      - run: watchdog validate --config watchdog.demo.yml
+      - run: bash .github/scripts/state.sh pull demo-state.json
+      - id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DEMO_MODE: ${{ inputs.mode }}
+        run: |
+          uvicorn watchdog.demo_api:app --port 8000 &
+          curl --silent --output /dev/null --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1:8000/docs
+          code=0
+          watchdog check --config watchdog.demo.yml --state demo-state.json || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - run: bash .github/scripts/state.sh push demo-state.json
+      - if: steps.check.outputs.code != '0' && steps.check.outputs.code != '1'
+        run: exit 1
