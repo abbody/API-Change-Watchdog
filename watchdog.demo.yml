@@ -1,0 +1,16 @@
+# Checks the bundled demo API: uvicorn watchdog.demo_api:app
+version: 1
+confirm_after: 1
+failure_after: 1
+endpoints:
+  - id: demo-users
+    url: http://127.0.0.1:8000/users
+    fields:
+      - path: "data[].id"
+        type: integer
+      - path: "data[].email"
+        type: string
+        nullable: true
+      - path: "data[].phone"
+        type: string
+        optional: true
