@@ -1,0 +1,22 @@
+# What this repository checks every day. Replace it with your own API and fields.
+# Example data: Weather data by Open-Meteo.com (https://open-meteo.com/), CC BY 4.0.
+# Open-Meteo's free API is for non-commercial use only: https://open-meteo.com/en/terms
+version: 1
+endpoints:
+  - id: open-meteo-forecast
+    url: https://api.open-meteo.com/v1/forecast
+    params:
+      latitude: 3.14
+      longitude: 101.69
+      current: "temperature_2m,wind_speed_10m"
+    fields:
+      - path: "latitude"
+        type: number
+      - path: "current.time"
+        type: string
+      - path: "current.temperature_2m"
+        type: number
+      - path: "current.wind_speed_10m"
+        type: number
+      - path: "current_units.temperature_2m"
+        type: string
