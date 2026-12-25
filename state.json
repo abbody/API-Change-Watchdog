@@ -1,0 +1,93 @@
+{
+ "endpoints": {
+  "open-meteo-forecast": {
+   "alert": null,
+   "checked_at": "2026-12-25T14:32:16Z",
+   "fails": 0,
+   "fields": {
+    "current.temperature_2m": {
+     "alert": null,
+     "checked_at": "2026-12-25T14:32:16Z",
+     "count": 0,
+     "first_seen": null,
+     "json_type": "number",
+     "kind": null,
+     "ok": 1,
+     "result": "OK",
+     "rule": "number|False|False",
+     "unverified": 0
+    },
+    "current.time": {
+     "alert": null,
+     "checked_at": "2026-12-25T14:32:16Z",
+     "count": 0,
+     "first_seen": null,
+     "json_type": "string",
+     "kind": null,
+     "ok": 1,
+     "result": "OK",
+     "rule": "string|False|False",
+     "unverified": 0
+    },
+    "current.wind_speed_10m": {
+     "alert": null,
+     "checked_at": "2026-12-25T14:32:16Z",
+     "count": 0,
+     "first_seen": null,
+     "json_type": "number",
+     "kind": null,
+     "ok": 1,
+     "result": "OK",
+     "rule": "number|False|False",
+     "unverified": 0
+    },
+    "current_units.temperature_2m": {
+     "alert": null,
+     "checked_at": "2026-12-25T14:32:16Z",
+     "count": 0,
+     "first_seen": null,
+     "json_type": "string",
+     "kind": null,
+     "ok": 1,
+     "result": "OK",
+     "rule": "string|False|False",
+     "unverified": 0
+    },
+    "latitude": {
+     "alert": null,
+     "checked_at": "2026-12-25T14:32:16Z",
+     "count": 0,
+     "first_seen": null,
+     "json_type": "number",
+     "kind": null,
+     "ok": 1,
+     "result": "OK",
+     "rule": "number|False|False",
+     "unverified": 0
+    }
+   },
+   "first_failure": null,
+   "hash": "956732dce14acd531ea4214524dc6adcc257bd4499e8c4c62e97336bb450c203",
+   "reason": null,
+   "status": "OK",
+   "successes": 1
+  }
+ },
+ "pending": [],
+ "runs": [
+  {
+   "at": "2026-12-25T14:32:16Z",
+   "results": {
+    "open-meteo-forecast": {
+     "current.temperature_2m": "OK",
+     "current.time": "OK",
+     "current.wind_speed_10m": "OK",
+     "current_units.temperature_2m": "OK",
+     "latitude": "OK"
+    }
+   },
+   "run_url": "https://github.com/abbody/API-Change-Watchdog/actions/runs/51800159725"
+  }
+ ],
+ "version": 1
+}
