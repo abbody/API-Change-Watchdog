@@ -6,7 +6,7 @@ These need a real GitHub repository, so no automated test covers them.
 - [ ] Run **watch** by hand: it succeeds, shows a summary table and creates `watchdog-state`.
 - [x] Run **demo** with `missing`: one issue, label `api-watchdog-demo`, author `github-actions[bot]`.
 - [ ] Run **demo** with `missing` again: no new issue or comment.
-- [ ] Run **demo** with `ok`: the issue gets a comment and closes.
+- [x] Run **demo** with `ok`: the issue gets a comment and closes.
 - [ ] Run **demo** with `error`: one "endpoint: CHECK_FAILED" issue; the workflow stays green.
 - [x] Add a screenshot of a real alert to the README (saved as `docs/alert.jpg`).
 - [ ] Add a test secret to `watch.yml` and confirm it never appears in the run log.
